@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat, Inter, Oswald } from "next/font/google";
+import Navbar from "@/components/Navbar";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -91,7 +92,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-dark text-white font-inter antialiased min-h-screen flex flex-col overflow-x-hidden">
+      <body className="bg-dark text-white font-inter antialiased min-h-screen flex flex-col overflow-x-hidden pt-20">
+        <Navbar />
         {children}
       </body>
     </html>

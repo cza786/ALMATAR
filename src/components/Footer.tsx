@@ -1,6 +1,4 @@
-'use client';
-
-import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { Phone, MapPin, Mail, Globe } from 'lucide-react';
 
 export default function Footer() {
@@ -80,12 +78,12 @@ export default function Footer() {
           <div>
             © {new Date().getFullYear()} ALMATAR Integrated Oilfield & Projects Management. All rights reserved.
           </div>
-          <div className="flex gap-6">
-            <a href="#home" className="hover:text-gold transition-colors">Home</a>
-            <a href="#about" className="hover:text-gold transition-colors">About</a>
-            <a href="#services" className="hover:text-gold transition-colors">Services</a>
-            <a href="#qhse" className="hover:text-gold transition-colors">QHSE</a>
-            <a href="#contact" className="hover:text-gold transition-colors">Contact</a>
+          <div className="flex gap-6 flex-wrap justify-center">
+            <Link href="/" className="hover:text-gold transition-colors">Home</Link>
+            <Link href="/about" className="hover:text-gold transition-colors">About</Link>
+            <Link href="/qhse" className="hover:text-gold transition-colors">QHSE</Link>
+            <Link href="/services" className="hover:text-gold transition-colors">Services</Link>
+            <Link href="/contact" className="hover:text-gold transition-colors">Contact</Link>
           </div>
         </div>
       </div>
