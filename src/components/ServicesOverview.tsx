@@ -32,63 +32,50 @@ export default function ServicesOverview() {
   ];
 
   return (
-    <section className="py-24 bg-dark relative overflow-hidden" id="services">
+    <section className="py-20 bg-[#080808] relative border-b border-[#b58c27]/40" id="services">
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         
-        <div className="mb-16">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-4 mb-4"
-          >
-            <div className="w-10 h-[2px] bg-gold-grad shrink-0"></div>
-            <span className="font-oswald text-sm tracking-[0.45em] uppercase text-gold">What We Do</span>
-          </motion.div>
+        <div className="mb-14">
+          <div className="flex items-center gap-4 mb-3">
+            <div className="w-10 h-[2px] bg-[#b58c27] shrink-0"></div>
+            <span className="font-oswald text-xs tracking-[0.45em] uppercase text-[#b58c27] font-bold">What We Do</span>
+          </div>
 
-          <motion.h2 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-montserrat text-3xl md:text-5xl font-black leading-tight mb-6 bg-gradient-to-br from-white to-gold-light bg-clip-text text-transparent"
-          >
+          <h2 className="font-montserrat text-3xl md:text-5xl font-black text-[#b58c27] leading-tight mb-4">
             ALMATAR WELL SERVICES IN SYRIA
-          </motion.h2>
+          </h2>
+          <p className="text-[#c0c0c0] max-w-xl text-sm md:text-base font-normal">
+            Specialized onshore oilfield equipment, certified field engineering teams, and technical collaboration in Syria.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
           {services.map((svc, i) => (
             <motion.div 
               key={i}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="group relative bg-[#161616] border border-white/5 rounded-xl p-8 overflow-hidden hover:-translate-y-3 transition-transform duration-500 shadow-[0_24px_60px_rgba(212,175,55,0.05)] hover:shadow-[0_24px_60px_rgba(212,175,55,0.15)] hover:border-gold/30"
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="group bg-[#121212] border border-[#b58c27] rounded-xl p-6 hover:border-[#dfca42] transition-colors duration-200"
             >
-              {/* Hover gradients */}
-              <div className="absolute inset-0 bg-gradient-to-br from-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gold-grad origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
-
-              <div className="relative overflow-hidden rounded-md mb-6">
+              <div className="relative overflow-hidden rounded-md mb-6 bg-[#000000]">
                 <img 
                   src={svc.image} 
                   alt={svc.title}
-                  className="w-full h-48 object-cover group-hover:scale-105 transition-all duration-700"
+                  className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
 
-              <div className="text-gold mb-4 transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 origin-left">
+              <div className="text-[#b58c27] mb-4">
                 {svc.icon}
               </div>
 
-              <h3 className="font-montserrat text-white font-bold text-lg mb-3 tracking-wide">
+              <h3 className="font-montserrat text-white font-bold text-lg mb-2 tracking-wide">
                 {svc.title}
               </h3>
 
-              <p className="text-gray-400 text-sm leading-relaxed">
+              <p className="text-[#c0c0c0] text-sm leading-relaxed font-normal">
                 {svc.desc}
               </p>
             </motion.div>
