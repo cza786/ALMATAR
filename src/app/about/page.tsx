@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-dark">
-      <div className="bg-dark/60 py-12 border-b border-gold/20">
+    <main className="min-h-screen bg-white text-[#0a0a0a]">
+      <div className="bg-[#f8f9fa] py-12 border-b-2 border-[#a8812a]">
         <div className="container mx-auto px-6 md:px-12 text-center">
-          <h1 className="text-4xl md:text-5xl font-black font-montserrat text-gold-grad mb-3">
+          <h1 className="text-4xl md:text-5xl font-black font-montserrat text-[#a8812a] mb-3 uppercase">
             ABOUT ALMATAR
           </h1>
-          <p className="text-gray-400 max-w-xl mx-auto text-sm md:text-base">
+          <p className="text-[#3a3a3a] max-w-xl mx-auto text-sm md:text-base font-bold">
             Integrated Oilfield & Projects Management in Syria
           </p>
         </div>

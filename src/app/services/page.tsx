@@ -61,13 +61,13 @@ const serviceCards = [
 
 export default function ServicesDirectoryPage() {
   return (
-    <main className="min-h-screen bg-dark">
-      <div className="bg-dark/60 py-12 border-b border-gold/20">
+    <main className="min-h-screen bg-white text-[#0a0a0a]">
+      <div className="bg-[#f8f9fa] py-12 border-b-2 border-[#a8812a]">
         <div className="container mx-auto px-6 md:px-12 text-center">
-          <h1 className="text-4xl md:text-5xl font-black font-montserrat text-gold-grad mb-3">
+          <h1 className="text-4xl md:text-5xl font-black font-montserrat text-[#a8812a] mb-3 uppercase">
             OUR SPECIALIZED SERVICES
           </h1>
-          <p className="text-gray-400 max-w-2xl mx-auto text-sm md:text-base">
+          <p className="text-[#3a3a3a] max-w-2xl mx-auto text-sm md:text-base font-bold">
             State-of-the-art oilfield equipment, certified field engineers, and technical collaboration in Syria
           </p>
         </div>
@@ -76,11 +76,11 @@ export default function ServicesDirectoryPage() {
       <ServicesOverview />
 
       {/* Grid of Dedicated Service Pages */}
-      <section className="py-20 bg-black/60 border-t border-gold/10">
+      <section className="py-20 bg-white border-t-2 border-[#a8812a]">
         <div className="container mx-auto px-6 md:px-12">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="font-oswald text-xs tracking-[0.3em] uppercase text-gold">EXPLORE SERVICE DOMAINS</span>
-            <h2 className="text-3xl md:text-4xl font-bold font-montserrat text-white mt-2">
+            <span className="font-oswald text-xs tracking-[0.3em] uppercase text-[#a8812a] font-bold">EXPLORE SERVICE DOMAINS</span>
+            <h2 className="text-3xl md:text-4xl font-bold font-montserrat text-[#0a0a0a] mt-2">
               Select a Service for Technical Specifications
             </h2>
           </div>
@@ -90,24 +90,22 @@ export default function ServicesDirectoryPage() {
               <Link
                 key={index}
                 href={service.href}
-                className="group bg-dark/90 border border-gold/20 rounded-2xl overflow-hidden flex flex-col hover:border-gold transition-all hover:-translate-y-2 shadow-lg"
+                className="group bg-[#f8f9fa] border-2 border-[#a8812a] rounded-2xl overflow-hidden flex flex-col hover:border-[#7a5c1a] transition-all shadow-sm hover:shadow-md"
               >
                 <div
-                  className="h-44 bg-cover bg-center relative"
+                  className="h-44 bg-cover bg-center relative bg-[#f0e37b] border-b-2 border-[#a8812a]"
                   style={{ backgroundImage: `url('${service.image}')` }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent" />
-                </div>
+                />
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-montserrat font-bold text-lg text-white group-hover:text-gold transition-colors mb-2">
+                    <h3 className="font-montserrat font-bold text-lg text-[#a8812a] group-hover:text-black transition-colors mb-2">
                       {service.title}
                     </h3>
-                    <p className="text-gray-400 text-xs leading-relaxed mb-6">
+                    <p className="text-[#3a3a3a] text-xs leading-relaxed mb-6 font-normal">
                       {service.desc}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-montserrat font-bold text-gold uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+                  <div className="flex items-center gap-2 text-xs font-montserrat font-bold text-[#a8812a] uppercase tracking-wider">
                     <span>View Specifications</span>
                     <span>→</span>
                   </div>

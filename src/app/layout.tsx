@@ -92,7 +92,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-dark text-white font-inter antialiased min-h-screen flex flex-col overflow-x-hidden pt-20">
+      <body className="bg-white text-[#0a0a0a] font-inter antialiased min-h-screen flex flex-col overflow-x-hidden pt-24">
         <Navbar />
         {children}
       </body>

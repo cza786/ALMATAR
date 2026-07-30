@@ -8,31 +8,30 @@ interface LogoProps {
 
 export default function AlmatarLogo({ size = 'md', showSubtitle = true, className = '' }: LogoProps) {
   const sizeMap = {
-    sm: { icon: 'w-8 h-8', title: 'text-base', sub: 'text-[0.38rem]' },
-    md: { icon: 'w-11 h-11', title: 'text-xl', sub: 'text-[0.42rem]' },
-    lg: { icon: 'w-16 h-16', title: 'text-3xl', sub: 'text-[0.55rem]' },
-    xl: { icon: 'w-24 h-24', title: 'text-4xl', sub: 'text-[0.7rem]' },
+    sm: { icon: 'w-10 h-10', title: 'text-lg', sub: 'text-[0.4rem]' },
+    md: { icon: 'w-14 h-14', title: 'text-2xl', sub: 'text-[0.48rem]' },
+    lg: { icon: 'w-20 h-20', title: 'text-4xl', sub: 'text-[0.62rem]' },
+    xl: { icon: 'w-28 h-28', title: 'text-5xl', sub: 'text-[0.75rem]' },
   };
 
   const { icon, title, sub } = sizeMap[size];
 
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
-      {/* Official ALMATAR Symbol: Gold Arch Ring + Dual-Tone Chevron + Oil Droplet */}
-      <div className={`relative ${icon} flex-shrink-0`}>
+    <div className={`flex flex-col items-center text-center ${className}`}>
+      {/* Official ALMATAR Emblem matching the exact document logo */}
+      <div className={`relative ${icon} mb-1 flex-shrink-0`}>
         <svg viewBox="0 0 100 100" fill="none" className="w-full h-full">
-          {/* Outer Golden Arch Ring */}
+          {/* Outer Golden Metallic Arch Ring */}
           <path
-            d="M 18 56 A 40 40 0 1 1 82 56"
-            stroke="#b58c27"
-            strokeWidth="5"
+            d="M 20 60 A 38 38 0 1 1 80 60"
+            stroke="#a8812a"
+            strokeWidth="5.5"
             strokeLinecap="round"
             fill="none"
           />
-          {/* Inner Accent Ring */}
           <path
-            d="M 24 56 A 34 34 0 1 1 76 56"
-            stroke="#d4af37"
+            d="M 25 60 A 32 32 0 1 1 75 60"
+            stroke="#c89e2b"
             strokeWidth="1.5"
             strokeLinecap="round"
             fill="none"
@@ -41,33 +40,50 @@ export default function AlmatarLogo({ size = 'md', showSubtitle = true, classNam
 
           {/* Left Arm of Chevron 'A' (Gold) */}
           <path
-            d="M 50 16 L 24 74 H 39 L 50 48 Z"
-            fill="#b58c27"
+            d="M 50 14 L 22 76 H 37 L 50 46 Z"
+            fill="#a8812a"
           />
 
-          {/* Right Arm of Chevron 'A' (Dark Charcoal) */}
+          {/* Right Arm of Chevron 'A' (Metallic Charcoal) */}
           <path
-            d="M 50 16 L 76 74 H 61 L 50 48 Z"
-            fill="#262626"
+            d="M 50 14 L 78 76 H 63 L 50 46 Z"
+            fill="#333333"
           />
 
-          {/* Center Oil Droplet */}
+          {/* Center Black Oil Droplet */}
           <path
-            d="M 50 56 C 45 64 43 69 43 74 C 43 78 46 81 50 81 C 54 81 57 78 57 74 C 57 69 55 64 50 56 Z"
+            d="M 50 54 C 44 63 42 68 42 73 C 42 77.5 45.5 81 50 81 C 54.5 81 58 77.5 58 73 C 58 68 56 63 50 54 Z"
             fill="#0a0a0a"
-            stroke="#b58c27"
-            strokeWidth="1.2"
+            stroke="#a8812a"
+            strokeWidth="1.5"
           />
         </svg>
       </div>
 
-      {/* Official ALMATAR Typography */}
-      <div className="flex flex-col">
-        <div className={`font-montserrat font-black tracking-widest text-[#b58c27] leading-none ${title}`}>
-          ALMATAR
+      {/* Official ALMATAR Stylized Typography */}
+      <div className="flex flex-col items-center">
+        <div className={`font-montserrat font-black tracking-[0.2em] text-[#2c2c2c] leading-none flex items-center gap-0.5 ${title}`}>
+          <span>A</span>
+          <span>L</span>
+          <span>M</span>
+          <span>A</span>
+          <span className="relative text-[#a8812a]">
+            T
+            <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#a8812a] rotate-45" />
+          </span>
+          <span>A</span>
+          <span>R</span>
         </div>
+
+        {/* Golden Underline Bar with Center Diamond */}
+        <div className="w-full flex items-center justify-center gap-1 my-1">
+          <div className="h-[1.5px] bg-[#a8812a] flex-1" />
+          <div className="w-1.5 h-1.5 bg-[#a8812a] rotate-45" />
+          <div className="h-[1.5px] bg-[#a8812a] flex-1" />
+        </div>
+
         {showSubtitle && (
-          <div className={`font-montserrat tracking-[0.2em] text-gray-300 uppercase font-bold mt-1 ${sub}`}>
+          <div className={`font-montserrat tracking-[0.22em] text-[#3a3a3a] font-black uppercase ${sub}`}>
             INTEGRATED OILFIELD & PROJECTS MANAGEMENT
           </div>
         )}
