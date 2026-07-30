@@ -1,101 +1,132 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
+import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
-import { ArrowRight, ShieldCheck, Award, Wrench, Flame, Gauge } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Award, Sparkles, ChevronRight, Activity, Globe2 } from 'lucide-react';
 
 const featuredServices = [
   {
     title: 'Coiled Tubing Unit',
-    desc: 'Heavy continuous tubing equipment for cleanouts, acidizing, and well stimulation.',
+    desc: 'Continuous heavy-duty tubing fleets for matrix acidizing, nitrogen lift, and wellbore cleanout.',
     href: '/services/coiled-tubing',
     img: '/images/coiled-tubing-unit.jpg',
     tag: 'HIGH PRESSURE',
   },
   {
     title: 'Nitrogen Pumping Skid',
-    desc: 'High-pressure liquid nitrogen conversion skids for well displacement and lifting.',
+    desc: 'High-pressure liquid nitrogen conversion skids for pipeline displacement and well unloading.',
     href: '/services/nitrogen',
     img: '/images/nitrogen-pumping-skid.jpg',
-    tag: 'UNLOADING & PURGING',
+    tag: 'WELL DISPLACEMENT',
   },
   {
     title: 'Wellhead Maintenance',
-    desc: 'API-certified wellhead installation, valve pressure testing, and field maintenance.',
+    desc: 'API-certified wellhead installation, valve pressure testing, and field maintenance services.',
     href: '/services/wellhead',
     img: '/images/hero-oilfield-sunset.jpg',
     tag: 'API CERTIFIED',
   },
   {
     title: 'Drilling & Workover Rigs',
-    desc: 'Onshore drilling rigs, workover fleets, and engineering logistics in Syria.',
+    desc: 'Onshore drilling rigs, workover fleets, and heavy engineering logistics in Syria.',
     href: '/services/drilling',
     img: '/images/drilling-workover.jpg',
     tag: 'ONSHORE RIGS',
   },
   {
     title: 'Slickline Console Unit',
-    desc: 'Mechanical slickline operations for plug setting and bottom-hole gauge measurements.',
+    desc: 'Mechanical slickline operations for plug setting and bottom-hole pressure measurements.',
     href: '/services/slickline',
     img: '/images/slickline-console.jpg',
     tag: 'MECHANICAL INTERVENTION',
   },
   {
     title: 'Stimulation Pumping Truck',
-    desc: 'High-volume matrix acidizing and chemical treatment pumping trucks.',
+    desc: 'High-volume matrix acidizing and chemical treatment pumping fleets for reservoir stimulation.',
     href: '/services/stimulation',
     img: '/images/stimulation-pumping-truck.jpg',
     tag: 'RESERVOIR STIMULATION',
   },
 ];
 
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 35 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+};
+
 export default function Home() {
   return (
-    <main className="flex-1 bg-dark">
-      {/* Hero Section */}
-      <section className="relative h-[85vh] min-h-[650px] flex items-center overflow-hidden" id="home">
-        {/* Hero Background */}
-        <div className="absolute inset-0 bg-[url('/images/hero-oilfield-sunset.jpg')] bg-cover bg-center animate-[kenBurns_22s_ease-in-out_infinite] brightness-[0.40]" />
+    <main className="flex-1 bg-dark text-white selection:bg-gold selection:text-black">
+      {/* Hero Section with Optimized Next.js Image */}
+      <section className="relative h-[90vh] min-h-[700px] flex items-center overflow-hidden" id="home">
+        {/* Next.js Priority Image for Fast LCP Load */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/hero-oilfield-sunset.jpg"
+            alt="ALMATAR Onshore Oilfield Services Operations in Syria"
+            fill
+            priority
+            quality={90}
+            sizes="100vw"
+            className="object-cover object-center animate-[kenBurns_25s_ease-in-out_infinite] brightness-[0.38]"
+          />
+        </div>
         
-        {/* Dynamic Overlay */}
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(0,0,0,.88)_0%,rgba(184,134,11,.15)_50%,rgba(0,0,0,.92)_100%)] bg-[length:200%_200%]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,.80)_100%)]" />
+        {/* Rich Multi-Layer Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-dark via-dark/85 to-transparent z-1" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.15)_0%,transparent_70%)] z-1" />
+        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-10 z-1 after:content-[''] after:absolute after:left-0 after:right-0 after:h-[2px] after:bg-gold after:animate-[scanLine_8s_ease-in-out_infinite]" />
         
-        <div className="container mx-auto px-6 md:px-12 relative z-10">
+        <div className="container mx-auto px-6 md:px-12 relative z-10 py-12">
           <div className="max-w-3xl">
+            {/* Animated Location Badge */}
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="flex items-center gap-4 mb-6"
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-black/60 border border-gold/40 backdrop-blur-md mb-6 shadow-[0_0_20px_rgba(212,175,55,0.2)]"
             >
-              <div className="w-12 h-[2px] bg-gold-grad" />
-              <span className="font-oswald text-xs md:text-sm tracking-[0.4em] uppercase text-gold">
-                Syria — Damascus & Qamishli
+              <span className="w-2.5 h-2.5 rounded-full bg-gold animate-ping" />
+              <span className="font-oswald text-xs tracking-[0.3em] uppercase text-gold font-medium">
+                Syria — Damascus & Qamishli Hubs
               </span>
             </motion.div>
 
+            {/* Main Header with Metallic Shimmer */}
             <motion.h1 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="font-montserrat text-4xl md:text-6xl lg:text-[5.2rem] font-black leading-[1.05] mb-6"
+              className="font-montserrat text-4xl md:text-6xl lg:text-[5.4rem] font-black leading-[1.03] tracking-tight mb-6"
             >
               <span className="text-gold-grad">Integrated</span><br />
               Oilfield &<br />
-              Projects Management
+              <span className="text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">Projects Management</span>
             </motion.h1>
 
+            {/* Subheading */}
             <motion.p 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.6 }}
-              className="text-white/90 text-base md:text-lg max-w-xl leading-relaxed mb-10 drop-shadow"
+              className="text-gray-300 text-base md:text-lg max-w-2xl leading-relaxed mb-10 font-normal drop-shadow-md"
             >
-              ALMATAR delivers specialized onshore oilfield & gas services in Syria (Damascus / Qamishli) through technical collaboration with internationally reputed organizations — state-of-the-art equipment and zero compromise on quality.
+              ALMATAR delivers specialized onshore oilfield & gas services supporting Syrian oil operations in Damascus and Qamishli through international technical collaboration, heavy fleets, and zero compromise on safety.
             </motion.p>
 
+            {/* Animated Call-To-Action Buttons */}
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -104,16 +135,16 @@ export default function Home() {
             >
               <Link 
                 href="/services" 
-                className="bg-gold-grad text-black font-montserrat font-bold text-xs md:text-sm tracking-wider uppercase px-8 py-4 rounded hover:-translate-y-1 transition-all shadow-[0_12px_35px_rgba(212,175,55,0.4)] flex items-center gap-2"
+                className="group relative inline-flex items-center gap-3 bg-gold-grad text-black font-montserrat font-bold text-xs md:text-sm tracking-wider uppercase px-8 py-4 rounded-xl hover:brightness-110 transition-all duration-300 shadow-[0_10px_35px_rgba(212,175,55,0.4)] hover:shadow-[0_15px_45px_rgba(212,175,55,0.6)] hover:-translate-y-0.5"
               >
                 <span>Explore All Services</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link 
                 href="/about" 
-                className="border border-gold/60 text-gold font-montserrat font-bold text-xs md:text-sm tracking-wider uppercase px-8 py-4 rounded hover:bg-gold hover:text-black transition-all hover:-translate-y-1"
+                className="inline-flex items-center gap-2 border border-gold/50 bg-black/40 backdrop-blur-md text-gold font-montserrat font-bold text-xs md:text-sm tracking-wider uppercase px-8 py-4 rounded-xl hover:bg-gold hover:text-black transition-all duration-300 hover:-translate-y-0.5"
               >
-                About ALMATAR
+                <span>Company Profile</span>
               </Link>
             </motion.div>
           </div>
@@ -121,141 +152,191 @@ export default function Home() {
       </section>
 
       {/* Key Operational Metrics */}
-      <section className="py-10 bg-black border-y border-gold/20 relative z-20">
+      <section className="py-12 bg-black border-y border-gold/25 relative z-20 shadow-[0_0_40px_rgba(0,0,0,0.9)]">
         <div className="container mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div className="flex flex-col items-center">
-              <div className="text-3xl md:text-4xl font-black font-montserrat text-gold mb-1">2</div>
-              <div className="text-xs uppercase text-gray-400 font-oswald tracking-widest">Regional Hubs (Damascus / Qamishli)</div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="flex flex-col items-center text-center group">
+              <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 group-hover:border-gold transition-all">
+                <Globe2 className="w-6 h-6" />
+              </div>
+              <div className="text-3xl md:text-4xl font-black font-montserrat text-gold-grad mb-1">2</div>
+              <div className="text-[0.7rem] uppercase text-gray-400 font-oswald tracking-widest">Regional Hubs (Damascus / Qamishli)</div>
             </div>
-            <div className="flex flex-col items-center">
-              <div className="text-3xl md:text-4xl font-black font-montserrat text-gold mb-1">8+</div>
-              <div className="text-xs uppercase text-gray-400 font-oswald tracking-widest">Core Oilfield Domains</div>
+
+            <div className="flex flex-col items-center text-center group">
+              <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 group-hover:border-gold transition-all">
+                <Activity className="w-6 h-6" />
+              </div>
+              <div className="text-3xl md:text-4xl font-black font-montserrat text-gold-grad mb-1">8+</div>
+              <div className="text-[0.7rem] uppercase text-gray-400 font-oswald tracking-widest">Core Technical Domains</div>
             </div>
-            <div className="flex flex-col items-center">
-              <div className="text-3xl md:text-4xl font-black font-montserrat text-gold mb-1">100%</div>
-              <div className="text-xs uppercase text-gray-400 font-oswald tracking-widest">QHSE ISO Compliance</div>
+
+            <div className="flex flex-col items-center text-center group">
+              <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 group-hover:border-gold transition-all">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+              <div className="text-3xl md:text-4xl font-black font-montserrat text-gold-grad mb-1">100%</div>
+              <div className="text-[0.7rem] uppercase text-gray-400 font-oswald tracking-widest">QHSE ISO Compliance</div>
             </div>
-            <div className="flex flex-col items-center">
-              <div className="text-3xl md:text-4xl font-black font-montserrat text-gold mb-1">24/7</div>
-              <div className="text-xs uppercase text-gray-400 font-oswald tracking-widest">Onshore Field Operations</div>
+
+            <div className="flex flex-col items-center text-center group">
+              <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 group-hover:border-gold transition-all">
+                <Sparkles className="w-6 h-6" />
+              </div>
+              <div className="text-3xl md:text-4xl font-black font-montserrat text-gold-grad mb-1">24/7</div>
+              <div className="text-[0.7rem] uppercase text-gray-400 font-oswald tracking-widest">Field Operational Support</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Featured Services Grid */}
-      <section className="py-24 bg-dark">
-        <div className="container mx-auto px-6 md:px-12">
+      <section className="py-28 bg-dark relative overflow-hidden">
+        {/* Background glow effects */}
+        <div className="absolute top-1/2 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="container mx-auto px-6 md:px-12 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
-              <span className="font-oswald text-xs tracking-[0.3em] uppercase text-gold">FIELD OPERATIONS</span>
-              <h2 className="text-3xl md:text-4xl font-bold font-montserrat text-white mt-2">
+              <div className="flex items-center gap-2 text-gold text-xs font-oswald tracking-[0.3em] uppercase mb-2">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>FIELD OPERATIONS & FLEETS</span>
+              </div>
+              <h2 className="text-3xl md:text-5xl font-black font-montserrat text-white">
                 Specialized Oilfield Services
               </h2>
             </div>
             <Link 
               href="/services" 
-              className="text-xs font-montserrat font-bold text-gold uppercase tracking-wider flex items-center gap-2 hover:underline shrink-0"
+              className="group inline-flex items-center gap-2 text-xs font-montserrat font-bold text-gold uppercase tracking-wider bg-black/60 border border-gold/30 px-5 py-3 rounded-full hover:border-gold hover:bg-gold/10 transition-all shrink-0"
             >
-              <span>View All 8 Service Pages</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>View All Service Pages</span>
+              <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Staggered Motion Grid */}
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: '-50px' }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          >
             {featuredServices.map((item, idx) => (
-              <Link
-                key={idx}
-                href={item.href}
-                className="group bg-black/60 border border-gold/20 rounded-2xl overflow-hidden flex flex-col hover:border-gold transition-all hover:-translate-y-2 shadow-xl"
-              >
-                <div 
-                  className="h-48 bg-cover bg-center relative"
-                  style={{ backgroundImage: `url('${item.img}')` }}
+              <motion.div key={idx} variants={itemVariants}>
+                <Link
+                  href={item.href}
+                  className="group glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col h-full relative"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-                  <span className="absolute top-4 left-4 bg-gold-grad text-black text-[0.65rem] font-bold font-montserrat px-3 py-1 rounded uppercase tracking-wider">
-                    {item.tag}
-                  </span>
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-montserrat font-bold text-xl text-white group-hover:text-gold transition-colors mb-3">
-                      {item.title}
-                    </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                      {item.desc}
-                    </p>
+                  <div className="h-56 relative overflow-hidden">
+                    {/* Next.js Optimized Image with Hover Scale */}
+                    <Image
+                      src={item.img}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-dark-2 via-dark-2/40 to-transparent" />
+                    <span className="absolute top-4 left-4 bg-gold-grad text-black text-[0.65rem] font-bold font-montserrat px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
+                      {item.tag}
+                    </span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-montserrat font-bold text-gold uppercase tracking-wider group-hover:translate-x-1 transition-transform">
-                    <span>Explore Page</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+
+                  <div className="p-7 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="font-montserrat font-bold text-xl text-white group-hover:text-gold transition-colors duration-300 mb-3">
+                        {item.title}
+                      </h3>
+                      <p className="text-gray-400 text-sm leading-relaxed mb-6 font-normal">
+                        {item.desc}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs font-montserrat font-bold text-gold uppercase tracking-wider group-hover:translate-x-1.5 transition-transform duration-300 pt-2 border-t border-gold/10">
+                      <span>View Specifications</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </div>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* About & QHSE Highlights */}
-      <section className="py-20 bg-black/80 border-t border-gold/10">
+      {/* About & QHSE Feature Highlights */}
+      <section className="py-24 bg-black/80 border-t border-gold/20 relative">
         <div className="container mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             
-            {/* About Card */}
-            <div className="bg-dark/80 border border-gold/20 rounded-2xl p-8 md:p-10 flex flex-col justify-between hover:border-gold/50 transition-colors">
+            {/* About Highlight Box */}
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="glass-card glass-card-hover rounded-2xl p-8 md:p-10 flex flex-col justify-between"
+            >
               <div>
-                <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-6">
-                  <Award className="w-6 h-6" />
+                <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-6 shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+                  <Award className="w-7 h-7" />
                 </div>
-                <h3 className="text-2xl font-bold font-montserrat text-white mb-4">
+                <span className="text-gold text-xs font-oswald tracking-[0.3em] uppercase">COMPANY OVERVIEW</span>
+                <h3 className="text-2xl md:text-3xl font-bold font-montserrat text-white mt-1 mb-4">
                   About ALMATAR Operations
                 </h3>
-                <p className="text-gray-400 text-sm leading-relaxed mb-8">
-                  ALMATAR is a premier provider of onshore oilfield services supporting Syrian oil and gas operations in Damascus and Qamishli with international technical standards and robust project logistics.
+                <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-8 font-normal">
+                  ALMATAR is a premier provider of onshore oilfield services supporting Syrian oil and gas operations in Damascus and Qamishli with international technical standards, specialized fleets, and robust project logistics.
                 </p>
               </div>
               <Link 
                 href="/about" 
-                className="inline-flex items-center gap-2 text-xs font-montserrat font-bold text-gold uppercase tracking-wider hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-montserrat font-bold text-gold uppercase tracking-wider hover:translate-x-1 transition-transform"
               >
                 <span>Read Full Company Profile</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
-            </div>
+            </motion.div>
 
-            {/* QHSE Card */}
-            <div className="bg-dark/80 border border-gold/20 rounded-2xl p-8 md:p-10 flex flex-col justify-between hover:border-gold/50 transition-colors">
+            {/* QHSE Highlight Box */}
+            <motion.div 
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="glass-card glass-card-hover rounded-2xl p-8 md:p-10 flex flex-col justify-between"
+            >
               <div>
-                <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-6">
-                  <ShieldCheck className="w-6 h-6" />
+                <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-6 shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+                  <ShieldCheck className="w-7 h-7" />
                 </div>
-                <h3 className="text-2xl font-bold font-montserrat text-white mb-4">
+                <span className="text-gold text-xs font-oswald tracking-[0.3em] uppercase">QUALITY & SAFETY</span>
+                <h3 className="text-2xl md:text-3xl font-bold font-montserrat text-white mt-1 mb-4">
                   QHSE Policy & Safety First
                 </h3>
-                <p className="text-gray-400 text-sm leading-relaxed mb-8">
-                  Zero accidents, environmental protection, and strict quality control are embedded into every well site intervention, rig service, and liquid nitrogen pumping operation.
+                <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-8 font-normal">
+                  Zero accidents, environmental protection, and strict quality control are embedded into every well site intervention, rig service, and liquid nitrogen pumping operation across Syrian oilfield sites.
                 </p>
               </div>
               <Link 
                 href="/qhse" 
-                className="inline-flex items-center gap-2 text-xs font-montserrat font-bold text-gold uppercase tracking-wider hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-montserrat font-bold text-gold uppercase tracking-wider hover:translate-x-1 transition-transform"
               >
                 <span>View Safety Certifications</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
-            </div>
+            </motion.div>
 
           </div>
         </div>
       </section>
 
       {/* Call to Action Banner */}
-      <section className="py-16 bg-gradient-to-r from-dark via-gold/10 to-dark border-t border-gold/20 text-center">
-        <div className="container mx-auto px-6 md:px-12">
-          <h2 className="text-3xl md:text-4xl font-bold font-montserrat text-white mb-4">
+      <section className="py-20 bg-gradient-to-r from-dark via-gold/15 to-dark border-t border-gold/30 text-center relative overflow-hidden">
+        <div className="container mx-auto px-6 md:px-12 relative z-10">
+          <h2 className="text-3xl md:text-5xl font-black font-montserrat text-white mb-4">
             Need Equipment or Field Operations Support?
           </h2>
           <p className="text-gray-300 max-w-xl mx-auto text-sm md:text-base mb-8">
@@ -263,7 +344,7 @@ export default function Home() {
           </p>
           <Link
             href="/contact"
-            className="inline-block bg-gold-grad text-black font-montserrat font-bold text-sm tracking-wider uppercase px-10 py-4 rounded hover:brightness-110 transition-all shadow-[0_8px_30px_rgba(212,175,55,0.4)]"
+            className="inline-block bg-gold-grad text-black font-montserrat font-bold text-sm tracking-wider uppercase px-10 py-4.5 rounded-xl hover:brightness-110 transition-all duration-300 shadow-[0_10px_40px_rgba(212,175,55,0.45)] hover:-translate-y-1"
           >
             Contact ALMATAR Team
           </Link>
