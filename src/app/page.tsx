@@ -116,7 +116,7 @@ export default function Home() {
             </div>
 
             {/* Right: Document Hero Image in Gold Frame */}
-            <div className="relative border-4 border-[#a8812a] rounded-2xl overflow-hidden shadow-2xl bg-[#000000]">
+            <div className="relative border-4 border-[#a8812a] rounded-2xl overflow-hidden shadow-2xl bg-[#f0e37b]">
               <Image
                 src="/images/hero-oilfield-sunset.jpg"
                 alt="ALMATAR Onshore Oilfield Services Operations in Syria"
