@@ -32,19 +32,19 @@ export default function ServicesOverview() {
   ];
 
   return (
-    <section className="py-20 bg-[#080808] relative border-b border-[#b58c27]/40" id="services">
+    <section className="py-20 bg-white text-[#0a0a0a] relative border-b-2 border-[#a8812a]" id="services">
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         
         <div className="mb-14">
           <div className="flex items-center gap-4 mb-3">
-            <div className="w-10 h-[2px] bg-[#b58c27] shrink-0"></div>
-            <span className="font-oswald text-xs tracking-[0.45em] uppercase text-[#b58c27] font-bold">What We Do</span>
+            <div className="w-10 h-[2px] bg-[#a8812a] shrink-0"></div>
+            <span className="font-oswald text-xs tracking-[0.45em] uppercase text-[#a8812a] font-bold">What We Do</span>
           </div>
 
-          <h2 className="font-montserrat text-3xl md:text-5xl font-black text-[#b58c27] leading-tight mb-4">
+          <h2 className="font-montserrat text-3xl md:text-5xl font-black text-[#0a0a0a] leading-tight mb-4">
             ALMATAR WELL SERVICES IN SYRIA
           </h2>
-          <p className="text-[#c0c0c0] max-w-xl text-sm md:text-base font-normal">
+          <p className="text-[#3a3a3a] max-w-xl text-sm md:text-base font-medium">
             Specialized onshore oilfield equipment, certified field engineering teams, and technical collaboration in Syria.
           </p>
         </div>
@@ -57,9 +57,9 @@ export default function ServicesOverview() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group bg-[#121212] border border-[#b58c27] rounded-xl p-6 hover:border-[#dfca42] transition-colors duration-200"
+              className="group bg-[#f8f9fa] border-2 border-[#a8812a] rounded-xl p-6 hover:border-[#7a5c1a] transition-all shadow-sm"
             >
-              <div className="relative overflow-hidden rounded-md mb-6 bg-[#000000]">
+              <div className="relative overflow-hidden rounded-md mb-6 bg-[#f0e37b] border-b-2 border-[#a8812a]">
                 <img 
                   src={svc.image} 
                   alt={svc.title}
@@ -67,15 +67,15 @@ export default function ServicesOverview() {
                 />
               </div>
 
-              <div className="text-[#b58c27] mb-4">
+              <div className="text-[#a8812a] mb-4">
                 {svc.icon}
               </div>
 
-              <h3 className="font-montserrat text-white font-bold text-lg mb-2 tracking-wide">
+              <h3 className="font-montserrat text-[#0a0a0a] font-bold text-lg mb-2 tracking-wide">
                 {svc.title}
               </h3>
 
-              <p className="text-[#c0c0c0] text-sm leading-relaxed font-normal">
+              <p className="text-[#3a3a3a] text-sm leading-relaxed font-normal">
                 {svc.desc}
               </p>
             </motion.div>
