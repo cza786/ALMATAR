@@ -4,7 +4,7 @@ import { motion, Variants } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
-import { ArrowRight, ShieldCheck, Award, Sparkles, ChevronRight, Activity, Globe2 } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Award, Sparkles, ChevronRight, Activity, Globe2, Gauge, Anchor, Compass } from 'lucide-react';
 
 const featuredServices = [
   {
@@ -56,22 +56,26 @@ const containerVariants: Variants = {
   show: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.12,
     },
   },
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 35 },
+  hidden: { opacity: 0, y: 40 },
   show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 };
 
 export default function Home() {
   return (
-    <main className="flex-1 bg-dark text-white selection:bg-gold selection:text-black">
-      {/* Hero Section with Optimized Next.js Image */}
-      <section className="relative h-[90vh] min-h-[700px] flex items-center overflow-hidden" id="home">
-        {/* Next.js Priority Image for Fast LCP Load */}
+    <main className="flex-1 bg-dark text-white selection:bg-gold selection:text-black overflow-hidden">
+      {/* Ambient Floating Gold Orbs */}
+      <div className="fixed top-1/4 left-10 w-96 h-96 bg-gold/10 rounded-full blur-[120px] pointer-events-none animate-[floatOrb_14s_ease-in-out_infinite] z-0" />
+      <div className="fixed bottom-1/4 right-10 w-[30rem] h-[30rem] bg-gold/5 rounded-full blur-[140px] pointer-events-none animate-[floatOrb_18s_ease-in-out_infinite] z-0" />
+
+      {/* Hero Section */}
+      <section className="relative h-[92vh] min-h-[720px] flex items-center overflow-hidden z-10" id="home">
+        {/* Next.js Priority Hero Image */}
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/hero-oilfield-sunset.jpg"
@@ -80,14 +84,21 @@ export default function Home() {
             priority
             quality={90}
             sizes="100vw"
-            className="object-cover object-center animate-[kenBurns_25s_ease-in-out_infinite] brightness-[0.38]"
+            className="object-cover object-center animate-[kenBurns_25s_ease-in-out_infinite] brightness-[0.35]"
           />
         </div>
         
-        {/* Rich Multi-Layer Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-dark via-dark/85 to-transparent z-1" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.15)_0%,transparent_70%)] z-1" />
+        {/* Multi-Layer Gradients & Scanlines */}
+        <div className="absolute inset-0 bg-gradient-to-r from-dark via-dark/90 to-dark/40 z-1" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.2)_0%,transparent_70%)] z-1" />
         <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-10 z-1 after:content-[''] after:absolute after:left-0 after:right-0 after:h-[2px] after:bg-gold after:animate-[scanLine_8s_ease-in-out_infinite]" />
+
+        {/* High-Tech Technical Radar Accent */}
+        <div className="absolute right-12 top-1/2 -translate-y-1/2 w-96 h-96 border border-gold/10 rounded-full hidden lg:flex items-center justify-center pointer-events-none">
+          <div className="w-72 h-72 border border-gold/15 rounded-full animate-[rotateRing_30s_linear_infinite]" />
+          <div className="w-48 h-48 border border-gold/20 rounded-full border-dashed animate-[rotateRing_15s_linear_infinite_reverse]" />
+          <Compass className="w-12 h-12 text-gold/20" />
+        </div>
         
         <div className="container mx-auto px-6 md:px-12 relative z-10 py-12">
           <div className="max-w-3xl">
@@ -96,7 +107,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-black/60 border border-gold/40 backdrop-blur-md mb-6 shadow-[0_0_20px_rgba(212,175,55,0.2)]"
+              className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-black/70 border border-gold/40 backdrop-blur-md mb-6 shadow-[0_0_25px_rgba(212,175,55,0.25)]"
             >
               <span className="w-2.5 h-2.5 rounded-full bg-gold animate-ping" />
               <span className="font-oswald text-xs tracking-[0.3em] uppercase text-gold font-medium">
@@ -104,7 +115,7 @@ export default function Home() {
               </span>
             </motion.div>
 
-            {/* Main Header with Metallic Shimmer */}
+            {/* Main Header with Shimmer */}
             <motion.h1 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -113,7 +124,7 @@ export default function Home() {
             >
               <span className="text-gold-grad">Integrated</span><br />
               Oilfield &<br />
-              <span className="text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">Projects Management</span>
+              <span className="text-white drop-shadow-[0_4px_25px_rgba(0,0,0,0.9)]">Projects Management</span>
             </motion.h1>
 
             {/* Subheading */}
@@ -126,79 +137,97 @@ export default function Home() {
               ALMATAR delivers specialized onshore oilfield & gas services supporting Syrian oil operations in Damascus and Qamishli through international technical collaboration, heavy fleets, and zero compromise on safety.
             </motion.p>
 
-            {/* Animated Call-To-Action Buttons */}
+            {/* Action CTA Buttons with Motion */}
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.8 }}
               className="flex gap-4 flex-wrap"
             >
-              <Link 
-                href="/services" 
-                className="group relative inline-flex items-center gap-3 bg-gold-grad text-black font-montserrat font-bold text-xs md:text-sm tracking-wider uppercase px-8 py-4 rounded-xl hover:brightness-110 transition-all duration-300 shadow-[0_10px_35px_rgba(212,175,55,0.4)] hover:shadow-[0_15px_45px_rgba(212,175,55,0.6)] hover:-translate-y-0.5"
-              >
-                <span>Explore All Services</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link 
-                href="/about" 
-                className="inline-flex items-center gap-2 border border-gold/50 bg-black/40 backdrop-blur-md text-gold font-montserrat font-bold text-xs md:text-sm tracking-wider uppercase px-8 py-4 rounded-xl hover:bg-gold hover:text-black transition-all duration-300 hover:-translate-y-0.5"
-              >
-                <span>Company Profile</span>
-              </Link>
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                <Link 
+                  href="/services" 
+                  className="group relative inline-flex items-center gap-3 bg-gold-grad text-black font-montserrat font-bold text-xs md:text-sm tracking-wider uppercase px-8 py-4 rounded-xl hover:brightness-110 transition-all duration-300 shadow-[0_10px_35px_rgba(212,175,55,0.45)] hover:shadow-[0_15px_50px_rgba(212,175,55,0.65)]"
+                >
+                  <span>Explore All Services</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </motion.div>
+
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                <Link 
+                  href="/about" 
+                  className="inline-flex items-center gap-2 border border-gold/50 bg-black/50 backdrop-blur-md text-gold font-montserrat font-bold text-xs md:text-sm tracking-wider uppercase px-8 py-4 rounded-xl hover:bg-gold hover:text-black transition-all duration-300 shadow-md"
+                >
+                  <span>Company Profile</span>
+                </Link>
+              </motion.div>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Key Operational Metrics */}
-      <section className="py-12 bg-black border-y border-gold/25 relative z-20 shadow-[0_0_40px_rgba(0,0,0,0.9)]">
+      <section className="py-14 bg-black border-y border-gold/30 relative z-20 shadow-[0_0_50px_rgba(0,0,0,0.9)]">
         <div className="container mx-auto px-6 md:px-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="flex flex-col items-center text-center group">
-              <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 group-hover:border-gold transition-all">
-                <Globe2 className="w-6 h-6" />
+            <motion.div 
+              whileHover={{ y: -4 }}
+              className="flex flex-col items-center text-center group cursor-pointer"
+            >
+              <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 group-hover:border-gold group-hover:bg-gold/20 transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                <Globe2 className="w-7 h-7" />
               </div>
               <div className="text-3xl md:text-4xl font-black font-montserrat text-gold-grad mb-1">2</div>
               <div className="text-[0.7rem] uppercase text-gray-400 font-oswald tracking-widest">Regional Hubs (Damascus / Qamishli)</div>
-            </div>
+            </motion.div>
 
-            <div className="flex flex-col items-center text-center group">
-              <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 group-hover:border-gold transition-all">
-                <Activity className="w-6 h-6" />
+            <motion.div 
+              whileHover={{ y: -4 }}
+              className="flex flex-col items-center text-center group cursor-pointer"
+            >
+              <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 group-hover:border-gold group-hover:bg-gold/20 transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                <Activity className="w-7 h-7" />
               </div>
               <div className="text-3xl md:text-4xl font-black font-montserrat text-gold-grad mb-1">8+</div>
               <div className="text-[0.7rem] uppercase text-gray-400 font-oswald tracking-widest">Core Technical Domains</div>
-            </div>
+            </motion.div>
 
-            <div className="flex flex-col items-center text-center group">
-              <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 group-hover:border-gold transition-all">
-                <ShieldCheck className="w-6 h-6" />
+            <motion.div 
+              whileHover={{ y: -4 }}
+              className="flex flex-col items-center text-center group cursor-pointer"
+            >
+              <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 group-hover:border-gold group-hover:bg-gold/20 transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                <ShieldCheck className="w-7 h-7" />
               </div>
               <div className="text-3xl md:text-4xl font-black font-montserrat text-gold-grad mb-1">100%</div>
               <div className="text-[0.7rem] uppercase text-gray-400 font-oswald tracking-widest">QHSE ISO Compliance</div>
-            </div>
+            </motion.div>
 
-            <div className="flex flex-col items-center text-center group">
-              <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 group-hover:border-gold transition-all">
-                <Sparkles className="w-6 h-6" />
+            <motion.div 
+              whileHover={{ y: -4 }}
+              className="flex flex-col items-center text-center group cursor-pointer"
+            >
+              <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3 group-hover:scale-110 group-hover:border-gold group-hover:bg-gold/20 transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                <Sparkles className="w-7 h-7" />
               </div>
               <div className="text-3xl md:text-4xl font-black font-montserrat text-gold-grad mb-1">24/7</div>
               <div className="text-[0.7rem] uppercase text-gray-400 font-oswald tracking-widest">Field Operational Support</div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* Featured Services Grid */}
-      <section className="py-28 bg-dark relative overflow-hidden">
-        {/* Background glow effects */}
-        <div className="absolute top-1/2 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none" />
-
+      <section className="py-28 bg-dark relative overflow-hidden z-10">
         <div className="container mx-auto px-6 md:px-12 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div>
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
               <div className="flex items-center gap-2 text-gold text-xs font-oswald tracking-[0.3em] uppercase mb-2">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>FIELD OPERATIONS & FLEETS</span>
@@ -206,17 +235,25 @@ export default function Home() {
               <h2 className="text-3xl md:text-5xl font-black font-montserrat text-white">
                 Specialized Oilfield Services
               </h2>
-            </div>
-            <Link 
-              href="/services" 
-              className="group inline-flex items-center gap-2 text-xs font-montserrat font-bold text-gold uppercase tracking-wider bg-black/60 border border-gold/30 px-5 py-3 rounded-full hover:border-gold hover:bg-gold/10 transition-all shrink-0"
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
             >
-              <span>View All Service Pages</span>
-              <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
+              <Link 
+                href="/services" 
+                className="group inline-flex items-center gap-2 text-xs font-montserrat font-bold text-gold uppercase tracking-wider bg-black/70 border border-gold/40 px-5 py-3 rounded-full hover:border-gold hover:bg-gold/15 transition-all shadow-md shrink-0"
+              >
+                <span>View All Service Pages</span>
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </motion.div>
           </div>
 
-          {/* Staggered Motion Grid */}
+          {/* Staggered Motion Grid with Hover Scale */}
           <motion.div 
             variants={containerVariants}
             initial="hidden"
@@ -231,7 +268,6 @@ export default function Home() {
                   className="group glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col h-full relative"
                 >
                   <div className="h-56 relative overflow-hidden">
-                    {/* Next.js Optimized Image with Hover Scale */}
                     <Image
                       src={item.img}
                       alt={item.title}
@@ -254,7 +290,7 @@ export default function Home() {
                         {item.desc}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2 text-xs font-montserrat font-bold text-gold uppercase tracking-wider group-hover:translate-x-1.5 transition-transform duration-300 pt-2 border-t border-gold/10">
+                    <div className="flex items-center gap-2 text-xs font-montserrat font-bold text-gold uppercase tracking-wider group-hover:translate-x-1.5 transition-transform duration-300 pt-3 border-t border-gold/15">
                       <span>View Specifications</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
@@ -267,20 +303,21 @@ export default function Home() {
       </section>
 
       {/* About & QHSE Feature Highlights */}
-      <section className="py-24 bg-black/80 border-t border-gold/20 relative">
+      <section className="py-24 bg-black/90 border-t border-gold/25 relative z-10">
         <div className="container mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             
             {/* About Highlight Box */}
             <motion.div 
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="glass-card glass-card-hover rounded-2xl p-8 md:p-10 flex flex-col justify-between"
+              whileHover={{ y: -6 }}
+              className="glass-card rounded-2xl p-8 md:p-10 flex flex-col justify-between hover:border-gold/60 transition-all shadow-xl"
             >
               <div>
-                <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-6 shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+                <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-6 shadow-[0_0_25px_rgba(212,175,55,0.25)]">
                   <Award className="w-7 h-7" />
                 </div>
                 <span className="text-gold text-xs font-oswald tracking-[0.3em] uppercase">COMPANY OVERVIEW</span>
@@ -302,14 +339,15 @@ export default function Home() {
 
             {/* QHSE Highlight Box */}
             <motion.div 
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="glass-card glass-card-hover rounded-2xl p-8 md:p-10 flex flex-col justify-between"
+              transition={{ duration: 0.6, delay: 0.15 }}
+              whileHover={{ y: -6 }}
+              className="glass-card rounded-2xl p-8 md:p-10 flex flex-col justify-between hover:border-gold/60 transition-all shadow-xl"
             >
               <div>
-                <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-6 shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+                <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-6 shadow-[0_0_25px_rgba(212,175,55,0.25)]">
                   <ShieldCheck className="w-7 h-7" />
                 </div>
                 <span className="text-gold text-xs font-oswald tracking-[0.3em] uppercase">QUALITY & SAFETY</span>
@@ -334,20 +372,27 @@ export default function Home() {
       </section>
 
       {/* Call to Action Banner */}
-      <section className="py-20 bg-gradient-to-r from-dark via-gold/15 to-dark border-t border-gold/30 text-center relative overflow-hidden">
+      <section className="py-20 bg-gradient-to-r from-dark via-gold/15 to-dark border-t border-gold/30 text-center relative overflow-hidden z-10">
         <div className="container mx-auto px-6 md:px-12 relative z-10">
-          <h2 className="text-3xl md:text-5xl font-black font-montserrat text-white mb-4">
+          <motion.h2 
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="text-3xl md:text-5xl font-black font-montserrat text-white mb-4"
+          >
             Need Equipment or Field Operations Support?
-          </h2>
-          <p className="text-gray-300 max-w-xl mx-auto text-sm md:text-base mb-8">
+          </motion.h2>
+          <p className="text-gray-300 max-w-xl mx-auto text-sm md:text-base mb-8 font-normal">
             Contact our engineering management team in Damascus & Qamishli for project quotes and service availability.
           </p>
-          <Link
-            href="/contact"
-            className="inline-block bg-gold-grad text-black font-montserrat font-bold text-sm tracking-wider uppercase px-10 py-4.5 rounded-xl hover:brightness-110 transition-all duration-300 shadow-[0_10px_40px_rgba(212,175,55,0.45)] hover:-translate-y-1"
-          >
-            Contact ALMATAR Team
-          </Link>
+          <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} className="inline-block">
+            <Link
+              href="/contact"
+              className="inline-block bg-gold-grad text-black font-montserrat font-bold text-sm tracking-wider uppercase px-10 py-4.5 rounded-xl hover:brightness-110 transition-all duration-300 shadow-[0_10px_45px_rgba(212,175,55,0.5)]"
+            >
+              Contact ALMATAR Team
+            </Link>
+          </motion.div>
         </div>
       </section>
 
